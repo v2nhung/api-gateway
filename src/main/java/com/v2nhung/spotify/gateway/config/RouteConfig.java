@@ -18,7 +18,7 @@ public class RouteConfig {
         return builder.routes()
                 .route("spotify-user", r -> r
                         .path("/api/users/**")
-                        .filters(f -> f.rewritePath("api/users/(?<remains>.*)", "/${remains}"))
+                        .filters(f -> f.rewritePath("/api/users/(?<remains>.*)", "/${remains}"))
                         .uri("lb://spotify-user"))
                 .build();
     }
